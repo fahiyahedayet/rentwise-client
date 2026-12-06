@@ -9,45 +9,9 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import EquipmentCard from "../components/EquipmentCard";
 import EquipmentFilters from "../components/EquipmentFilters";
+import { equipment } from "../lib/equipment";
 
-const equipment = [
-  {
-    id: 1,
-    name: "Professional Excavator",
-    category: "Construction",
-    location: "Dhaka",
-    price: 8500,
-    rentalType: "Daily",
-    available: true,
-    image: "https://images.unsplash.com/photo-1580901368919-7738efb0f87e?w=900&q=85",
-    createdAt: "2026-11-15",
-    popularity: 95,
-  },
-  {
-    id: 2,
-    name: "Canon EOS R6 Camera",
-    category: "Photography",
-    location: "Chattogram",
-    price: 2500,
-    rentalType: "Daily",
-    available: true,
-    image: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=900&q=85",
-    createdAt: "2026-11-10",
-    popularity: 80,
-  },
-  {
-    id: 3,
-    name: "Heavy Duty Tractor",
-    category: "Agriculture",
-    location: "Sylhet",
-    price: 5000,
-    rentalType: "Weekly",
-    available: false,
-    image: "https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=900&q=85",
-    createdAt: "2026-11-17",
-    popularity: 60,
-  },
-];
+
 
 export default function EquipmentPage() {
   const [search, setSearch] = useState("");

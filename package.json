@@ -9,9 +9,16 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@react-oauth/google": "^0.13.5",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "framer-motion": "^14.14.0",
+    "lucide-react": "^1.74.0",
+    "mongodb": "^7.9.0",
     "next": "16.4.6",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "react-hot-toast": "^2.6.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

@@ -1,7 +1,16 @@
 
 "use client";
 
-import { useState } from "react";
+interface EquipmentFiltersProps {
+  selectedCategories: string[];
+  setSelectedCategories: (value: string[]) => void;
+  maxPrice: number;
+  setMaxPrice: (value: number) => void;
+  availableOnly: boolean;
+  setAvailableOnly: (value: boolean) => void;
+  rentalType: string;
+  setRentalType: (value: string) => void;
+}
 
 const categories = [
   "Construction",
@@ -12,17 +21,21 @@ const categories = [
   "Electronics",
 ];
 
-export default function EquipmentFilters() {
-  const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
-  const [availableOnly, setAvailableOnly] = useState(false);
-  const [rentalType, setRentalType] = useState("All");
-  const [maxPrice, setMaxPrice] = useState(10000);
-
+export default function EquipmentFilters({
+  selectedCategories,
+  setSelectedCategories,
+  maxPrice,
+  setMaxPrice,
+  availableOnly,
+  setAvailableOnly,
+  rentalType,
+  setRentalType,
+}: EquipmentFiltersProps) {
   const toggleCategory = (category: string) => {
-    setSelectedCategories((prev) =>
-      prev.includes(category)
-        ? prev.filter((item) => item !== category)
-        : [...prev, category]
+    setSelectedCategories(
+      selectedCategories.includes(category)
+        ? selectedCategories.filter((item) => item !== category)
+        : [...selectedCategories, category]
     );
   };
 
@@ -34,26 +47,22 @@ export default function EquipmentFilters() {
         <button
           onClick={() => {
             setSelectedCategories([]);
+            setMaxPrice(10000);
             setAvailableOnly(false);
             setRentalType("All");
-            setMaxPrice(10000);
           }}
-          className="text-xs text-[#7D7872] hover:text-black"
+          className="text-xs text-[#7D7872]"
         >
           Clear all
         </button>
       </div>
 
-      {/* Category */}
       <div className="mt-7 border-t border-[#E9E5DE] pt-5">
         <h3 className="mb-4 text-sm font-semibold">Category</h3>
 
         <div className="space-y-3">
           {categories.map((category) => (
-            <label
-              key={category}
-              className="flex cursor-pointer items-center gap-3 text-sm text-[#625E58]"
-            >
+            <label key={category} className="flex items-center gap-3 text-sm">
               <input
                 type="checkbox"
                 checked={selectedCategories.includes(category)}
@@ -66,7 +75,6 @@ export default function EquipmentFilters() {
         </div>
       </div>
 
-      {/* Price Range */}
       <div className="mt-7 border-t border-[#E9E5DE] pt-5">
         <h3 className="mb-4 text-sm font-semibold">Maximum Price</h3>
 
@@ -80,19 +88,15 @@ export default function EquipmentFilters() {
           className="w-full accent-[#1E2022]"
         />
 
-        <div className="mt-3 flex justify-between text-xs text-[#7D7872]">
-          <span>৳500</span>
-          <span className="font-semibold text-[#1E2022]">
-            ৳{maxPrice.toLocaleString("en-BD")}
-          </span>
-        </div>
+        <p className="mt-3 text-right text-xs font-semibold">
+          ৳{maxPrice.toLocaleString("en-BD")}
+        </p>
       </div>
 
-      {/* Availability */}
       <div className="mt-7 border-t border-[#E9E5DE] pt-5">
         <h3 className="mb-4 text-sm font-semibold">Availability</h3>
 
-        <label className="flex cursor-pointer items-center gap-3 text-sm">
+        <label className="flex items-center gap-3 text-sm">
           <input
             type="checkbox"
             checked={availableOnly}
@@ -103,14 +107,13 @@ export default function EquipmentFilters() {
         </label>
       </div>
 
-      {/* Rental Type */}
       <div className="mt-7 border-t border-[#E9E5DE] pt-5">
         <h3 className="mb-4 text-sm font-semibold">Rental Type</h3>
 
         <select
           value={rentalType}
           onChange={(e) => setRentalType(e.target.value)}
-          className="w-full rounded-lg border border-[#E9E5DE] bg-white p-3 text-sm outline-none"
+          className="w-full rounded-lg border border-[#E9E5DE] bg-white p-3 text-sm"
         >
           <option value="All">All types</option>
           <option value="Hourly">Hourly</option>
